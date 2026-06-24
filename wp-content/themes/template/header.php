@@ -63,7 +63,6 @@
       position: relative;
       overflow: hidden;
     }
-    /* Dégradé d'ambiance subtil */
     .topbar::before {
       content: '';
       position: absolute; inset: 0;
@@ -73,7 +72,6 @@
         rgba(185,47,41,.12) 100%);
       pointer-events: none;
     }
-    /* Barre drapeau en bas */
     .topbar::after {
       content: '';
       position: absolute;
@@ -183,7 +181,6 @@
       height: 52px;
       width: auto;
       display: block;
-      /* Ombre légère pour que le logo ressorte sur fond blanc */
       filter: drop-shadow(0 2px 6px rgba(1,24,117,.18));
     }
 
@@ -196,7 +193,7 @@
     .nav-links > li > a {
       font-family: 'Kumbh Sans', sans-serif;
       font-size: 0.82rem; font-weight: 700;
-      color: var(--bleu);            /* Bleu logo */
+      color: var(--bleu);
       text-decoration: none;
       padding: 9px 14px;
       border-radius: 30px;
@@ -208,7 +205,7 @@
     }
     .nav-links > li > a:hover,
     .nav-links > li > a.active {
-      color: var(--rouge);           /* Rouge logo au survol */
+      color: var(--rouge);
       background: var(--rouge-lt);
     }
     .nav-links > li > a i.chevron {
@@ -223,7 +220,7 @@
       position: absolute; top: calc(100% + 8px); left: 0;
       background: var(--blanc);
       border: 1px solid var(--gris-moyen);
-      border-top: 3px solid var(--bleu);   /* Accentuation bleu */
+      border-top: 3px solid var(--bleu);
       border-radius: 0 0 18px 18px;
       min-width: 230px;
       padding: 10px;
@@ -244,7 +241,7 @@
       padding: 11px 16px;
       border-radius: 12px;
       font-size: 0.8rem; font-weight: 600;
-      color: var(--bleu);            /* Bleu logo */
+      color: var(--bleu);
       text-decoration: none;
       transition: var(--t);
       text-transform: uppercase;
@@ -252,7 +249,7 @@
     }
     .dropdown-panel li a:hover {
       background: var(--gris-clair);
-      color: var(--rouge);           /* Rouge logo au survol */
+      color: var(--rouge);
       padding-left: 22px;
     }
 
@@ -278,39 +275,104 @@
 
     /* ── Hamburger ── */
     .hamburger {
-      display: none; background: none; border: none; cursor: pointer;
-      color: var(--bleu); font-size: 1.4rem; padding: 6px;
-      transition: var(--t); line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--bleu);
+      font-size: 1.4rem;
+      border-radius: 50%;
+      transition: var(--t);
+      line-height: 1;
+      flex-shrink: 0;
     }
-    .hamburger:hover { color: var(--rouge); }
+    .hamburger:hover,
+    .hamburger[aria-expanded="true"] {
+      color: var(--rouge);
+      background: var(--rouge-lt);
+    }
 
-    /* ── Menu mobile ── */
+    /* ── Menu mobile (panneau déroulant) ── */
     .mobile-nav {
-      display: none; flex-direction: column;
+      display: flex;
+      flex-direction: column;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
       background: var(--blanc);
-      border-top: 1px solid var(--gris-moyen);
-      padding: 10px 20px 20px;
+      border-top: 0 solid var(--gris-moyen);
+      padding: 0 20px;
+      transition: max-height .42s cubic-bezier(.4,0,.2,1), opacity .3s ease;
     }
-    .mobile-nav.open { display: flex; }
+    .mobile-nav.open {
+      max-height: min(80vh, 640px);
+      opacity: 1;
+      overflow-y: auto;
+      border-top-width: 1px;
+      padding: 10px 20px 24px;
+    }
+    .mobile-nav .mnav-label {
+      margin-top: 10px;
+      padding: 10px 4px 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--rouge);
+      opacity: .8;
+    }
     .mobile-nav a {
       padding: 14px 4px;
       border-bottom: 1px solid var(--gris-moyen);
       font-weight: 700; color: var(--bleu); text-decoration: none;
-      font-size: 0.88rem; transition: var(--t);
+      font-size: 0.92rem; transition: var(--t);
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
     }
-    .mobile-nav a:hover { color: var(--rouge); padding-left: 10px; }
+    .mobile-nav a.sub-link {
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--gris-texte);
+    }
+    .mobile-nav a:hover,
+    .mobile-nav a:active { color: var(--rouge); padding-left: 12px; }
+    .mobile-nav a.sub-link:hover,
+    .mobile-nav a.sub-link:active { padding-left: 26px; }
+    .mobile-nav a i { width: 18px; text-align: center; color: var(--rouge); font-size: .85rem; }
+    .mobile-nav .mnav-cta {
+      margin-top: 16px;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--bleu) 0%, var(--bleu-fonce) 100%);
+      color: #fff !important;
+      border-radius: 50px;
+      border-bottom: none;
+      padding: 14px;
+    }
+    .mobile-nav .mnav-cta i { color: #fff; }
 
     /* ── Responsive ── */
     @media (max-width: 1100px) {
       .nav-links > li > a { padding: 8px 10px; font-size: .76rem; }
     }
     @media (max-width: 992px) {
-      .nav-links { display: none !important; }
-      .hamburger { display: block; }
+      .nav-left, .nav-right { display: none !important; }
+      .hamburger { display: flex; }
+      .navbar .inner { justify-content: space-between; }
+      .logo-img { height: 46px; }
     }
     @media (max-width: 600px) {
       .topbar .infos span:not(:first-child) { display: none; }
+    }
+    @media (max-width: 420px) {
+      .logo-img { height: 40px; }
+      .navbar .inner { padding: 12px 18px; }
     }
   </style>
 </head>
@@ -364,7 +426,7 @@ $is_adhesion     = ($current_slug === 'adhesion');
 <nav class="navbar" id="mainNav">
   <div class="container inner">
 
-    <!-- GAUCHE -->
+    <!-- GAUCHE (desktop uniquement) -->
     <div class="nav-left">
       <ul class="nav-links">
         <li>
@@ -387,7 +449,7 @@ $is_adhesion     = ($current_slug === 'adhesion');
       </ul>
     </div>
 
-    <!-- CENTRE : Logo image -->
+    <!-- CENTRE : Logo image (toujours visible, desktop + mobile) -->
     <div class="nav-center">
       <a href="<?php echo esc_url($home_url); ?>" aria-label="ATC – Accueil">
         <img
@@ -398,7 +460,7 @@ $is_adhesion     = ($current_slug === 'adhesion');
       </a>
     </div>
 
-    <!-- DROITE -->
+    <!-- DROITE (desktop uniquement) -->
     <div class="nav-right">
       <ul class="nav-links">
         <li>
@@ -425,61 +487,119 @@ $is_adhesion     = ($current_slug === 'adhesion');
       </ul>
     </div>
 
-    <!-- Hamburger (mobile) -->
-    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <!-- Hamburger (mobile uniquement) -->
+    <button class="hamburger" id="atcHamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="atcMobileNav">
       <i class="fas fa-bars"></i>
     </button>
 
   </div>
 
   <!-- Navigation mobile -->
-  <div class="mobile-nav" id="mobileNav" aria-label="Navigation mobile">
-    <a href="<?php echo esc_url($home_url); ?>">Accueil</a>
-    <a href="<?php echo esc_url($historique_url); ?>">Historique</a>
-    <a href="<?php echo esc_url($mot_directeur_url); ?>">Mot du Directeur</a>
-    <a href="<?php echo esc_url($objectifs_url); ?>">Objectifs</a>
-    <a href="<?php echo esc_url($missions_url); ?>">Mission</a>
-    <a href="<?php echo esc_url($activites_url); ?>">Activités</a>
-    <a href="<?php echo esc_url($infos_url); ?>">Infos pratiques</a>
-    <a href="<?php echo esc_url($photos_url); ?>">Photos</a>
-    <a href="<?php echo esc_url($videos_url); ?>">Vidéos</a>
-    <a href="<?php echo esc_url($contact_url); ?>">Contact</a>
-    <a href="<?php echo esc_url($adhesion_url); ?>">Adhérer</a>
+  <div class="mobile-nav" id="atcMobileNav" aria-label="Navigation mobile">
+    <a href="<?php echo esc_url($home_url); ?>"><i class="fas fa-house"></i> Accueil</a>
+
+    <div class="mnav-label">Qui sommes-nous</div>
+    <a class="sub-link" href="<?php echo esc_url($historique_url); ?>"><i class="fas fa-clock-rotate-left"></i> Historique</a>
+    <a class="sub-link" href="<?php echo esc_url($mot_directeur_url); ?>"><i class="fas fa-comment"></i> Mot du Président</a>
+    <a class="sub-link" href="<?php echo esc_url($objectifs_url); ?>"><i class="fas fa-bullseye"></i> Objectifs</a>
+    <a class="sub-link" href="<?php echo esc_url($missions_url); ?>"><i class="fas fa-flag"></i> Mission</a>
+
+    <a href="<?php echo esc_url($activites_url); ?>"><i class="fas fa-calendar-days"></i> Activités</a>
+    <a href="<?php echo esc_url($infos_url); ?>"><i class="fas fa-circle-info"></i> Infos pratiques</a>
+
+    <div class="mnav-label">Galerie</div>
+    <a class="sub-link" href="<?php echo esc_url($photos_url); ?>"><i class="fas fa-image"></i> Photos</a>
+    <a class="sub-link" href="<?php echo esc_url($videos_url); ?>"><i class="fas fa-video"></i> Vidéos</a>
+
+    <a href="<?php echo esc_url($contact_url); ?>"><i class="fas fa-envelope"></i> Contact</a>
+    <a class="mnav-cta" href="<?php echo esc_url($adhesion_url); ?>"><i class="fas fa-id-card"></i> Adhérer</a>
   </div>
 </nav>
 
 <!-- ═══════ JS ═══════ -->
 <script>
-(function () {
-  'use strict';
+function atcInitHeaderMenu() {
+  try {
+    var hb  = document.getElementById('atcHamburger');
+    var mob = document.getElementById('atcMobileNav');
 
-  /* Hamburger */
-  var hb  = document.getElementById('hamburger');
-  var mob = document.getElementById('mobileNav');
-  if (hb && mob) {
-    hb.addEventListener('click', function () {
-      var open = mob.classList.toggle('open');
-      hb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!hb || !mob) {
+      // Les éléments n'existent pas encore (ou plus) dans le DOM.
+      console.warn('[ATC menu] Bouton ou panneau mobile introuvable.', { hb: !!hb, mob: !!mob });
+      return;
+    }
+
+    // Évite un double-attachement si le script est chargé/exécuté deux fois
+    // (fréquent avec certains plugins de cache/minification).
+    if (hb.dataset.atcBound === '1') return;
+    hb.dataset.atcBound = '1';
+
+    function toggleIcon(open) {
       var ico = hb.querySelector('i');
       if (ico) ico.className = open ? 'fas fa-times' : 'fas fa-bars';
-    });
-    document.addEventListener('click', function (e) {
-      if (!hb.contains(e.target) && !mob.contains(e.target)) {
-        mob.classList.remove('open');
-        hb.setAttribute('aria-expanded', 'false');
-        var ico = hb.querySelector('i');
-        if (ico) ico.className = 'fas fa-bars';
+    }
+
+    function closeMenu() {
+      mob.classList.remove('open');
+      hb.setAttribute('aria-expanded', 'false');
+      hb.setAttribute('aria-label', 'Ouvrir le menu');
+      toggleIcon(false);
+    }
+
+    function openMenu() {
+      mob.classList.add('open');
+      hb.setAttribute('aria-expanded', 'true');
+      hb.setAttribute('aria-label', 'Fermer le menu');
+      toggleIcon(true);
+    }
+
+    hb.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (mob.classList.contains('open')) {
+        closeMenu();
+      } else {
+        openMenu();
       }
+    }, false);
+
+    document.addEventListener('click', function (e) {
+      if (mob.classList.contains('open') && !hb.contains(e.target) && !mob.contains(e.target)) {
+        closeMenu();
+      }
+    }, false);
+
+    Array.prototype.forEach.call(mob.querySelectorAll('a'), function (link) {
+      link.addEventListener('click', closeMenu, false);
     });
-  }
 
-  /* Ombre navbar au scroll */
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 992 && mob.classList.contains('open')) {
+        closeMenu();
+      }
+    }, false);
+
+    console.log('[ATC menu] Initialisé avec succès.');
+  } catch (err) {
+    console.error('[ATC menu] Erreur d\'initialisation :', err);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', atcInitHeaderMenu);
+} else {
+  // Le DOM est déjà prêt (script chargé en différé/async par un plugin) :
+  // on initialise tout de suite.
+  atcInitHeaderMenu();
+}
+
+// Filet de sécurité : si un plugin de cache déplace/duplique ce script,
+// ou si le DOM n'était pas encore stable, on retente une fois au "load".
+window.addEventListener('load', atcInitHeaderMenu);
+
+/* Ombre navbar au scroll */
+window.addEventListener('scroll', function () {
   var nav = document.getElementById('mainNav');
-  if (nav) {
-    window.addEventListener('scroll', function () {
-      nav.classList.toggle('scrolled', window.scrollY > 20);
-    }, { passive: true });
-  }
-})();
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
 </script>
-
